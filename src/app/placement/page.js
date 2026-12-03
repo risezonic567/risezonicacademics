@@ -7,6 +7,7 @@ import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
 import { OpenModalButton } from "@/components/ui/OpenModalButton";
 import { PlacementGallery } from "@/components/placement/PlacementGallery";
+import { YouTubeEmbed } from "@/components/ui/YouTubeEmbed";
 import { placedLearners, placementEvents } from "@/data/placed";
 import {
   ChevronRight,
@@ -29,11 +30,29 @@ import {
 const GRID_COLUMNS = 3;
 const GRID_ROWS = 2;
 
-const videoReviews = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  title: `Learner video review ${String(index + 1).padStart(2, "0")}`,
-  // Add the real video URL here when it is ready.
-  videoUrl: "",
+function getYouTubeId(url) {
+  if (!url) return "";
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.hostname === "youtu.be") return parsedUrl.pathname.slice(1);
+    if (parsedUrl.pathname === "/watch") return parsedUrl.searchParams.get("v") || "";
+    return parsedUrl.pathname.match(/\/shorts\/([\w-]{11})/)?.[1] || "";
+  } catch {
+    return "";
+  }
+}
+
+const videoReviewUrls = [
+  "https://youtube.com/shorts/8d1bAFGnW28?feature=share",
+  "https://youtube.com/shorts/vRk13S5KBWM?feature=share",
+  // Add each new YouTube URL here; one review card is created per link.
+];
+
+const videoReviews = videoReviewUrls.map((videoUrl, index) => ({
+  id: `learner-story-${index + 1}`,
+  title: `Digital Marketing Student Story ${index + 1}`,
+  videoUrl,
+  youtubeId: getYouTubeId(videoUrl),
 }));
 
 export const metadata = {
@@ -306,40 +325,35 @@ export default function PlacementPage() {
 
           <StaggerContainer
             staggerDelay={0.06}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-12"
+            className="mx-auto mt-10 grid max-w-[1020px] grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5"
           >
             {videoReviews.map((review) => (
               <StaggerItem key={review.id} className="h-full">
-                <div className="h-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg">
-                  {review.videoUrl ? (
-                    <a
-                      href={review.videoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Watch ${review.title}`}
-                      className="group relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal-950 via-teal-800 to-slate-900"
-                    >
-                      <span className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/25" />
-                      <CirclePlay className="relative h-14 w-14 text-white drop-shadow-lg transition-transform group-hover:scale-110" strokeWidth={1.5} />
-                    </a>
-                  ) : (
-                    <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal-950 via-teal-800 to-slate-900">
-                      <div className="absolute -right-8 -top-12 h-36 w-36 rounded-full border border-white/10" />
-                      <div className="absolute -bottom-16 -left-8 h-40 w-40 rounded-full border border-white/10" />
-                      <CirclePlay className="relative h-14 w-14 text-white/90" strokeWidth={1.5} />
-                      <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90">
-                        Video review
-                      </span>
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between gap-3 p-4 sm:p-5">
-                    <div>
-                      <h3 className="font-heading text-sm font-bold text-text">{review.title}</h3>
-                      <p className="mt-1 text-xs text-muted">Real learner experience</p>
-                    </div>
-                    <span className="shrink-0 rounded-lg bg-accent/10 px-2.5 py-1.5 text-xs font-bold text-accent">
-                      {String(review.id).padStart(2, "0")}
+                <div className="group h-full overflow-hidden rounded-2xl border border-line bg-white shadow-[0_4px_18px_rgba(20,40,35,0.06)] transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_14px_32px_rgba(20,40,35,0.12)]">
+                  <div className="relative p-2.5 pb-0">
+                    {review.youtubeId ? (
+                      <YouTubeEmbed video={{ youtubeId: review.youtubeId, title: review.title }} />
+                    ) : (
+                      <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-primary/40 bg-light-alt p-3 text-center">
+                        <div>
+                          <CirclePlay className="mx-auto h-9 w-9 text-primary" strokeWidth={1.5} />
+                          <p className="mt-2.5 text-xs font-semibold text-accent">{review.title}</p>
+                          <p className="mt-1 text-[11px] text-muted">Video coming soon</p>
+                        </div>
+                      </div>
+                    )}
+                    <span className="pointer-events-none absolute left-5 top-5 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-accent shadow-sm">
+                      Learner review
                     </span>
+                  </div>
+                  <div className="px-4 pb-4 pt-3.5 sm:px-5 sm:pb-5">
+                    <div>
+                      <h3 className="line-clamp-1 font-heading text-base font-bold text-text transition-colors group-hover:text-accent sm:text-lg">{review.title}</h3>
+                      <p className="mt-1.5 line-clamp-2 min-h-10 text-sm leading-5 text-muted">Real learner experience</p>
+                    </div>
+                    <div className="mt-3 flex items-center gap-1.5 border-t border-line/70 pt-3 text-xs font-semibold text-accent">
+                      <CirclePlay className="h-3.5 w-3.5" /> Watch review
+                    </div>
                   </div>
                 </div>
               </StaggerItem>

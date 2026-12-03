@@ -12,7 +12,6 @@ export function LeadModal({ isOpen, onClose, source, initialCourse }) {
       <AnimatePresence>
         {isOpen && (
           <Dialog.Portal forceMount>
-            {/* Overlay */}
             <Dialog.Overlay asChild>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -23,7 +22,6 @@ export function LeadModal({ isOpen, onClose, source, initialCourse }) {
               />
             </Dialog.Overlay>
 
-            {/* Modal Dialog Content */}
             <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-2 pointer-events-none sm:p-4">
               <Dialog.Content asChild>
                 <motion.div
@@ -63,7 +61,6 @@ export function LeadModal({ isOpen, onClose, source, initialCourse }) {
                     </Dialog.Close>
                   </div>
 
-                  {/* Modal Body */}
                   <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 py-3 custom-scrollbar sm:px-4 sm:py-4">
                     <LeadForm
                       key={initialCourse || "default"}
