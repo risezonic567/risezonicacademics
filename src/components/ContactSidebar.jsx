@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { siteConfig } from "@/data/site";
 
-// 👉 Apne real details yahan daalo
-const PHONE = "+919999999999";
-const WHATSAPP = "919999999999"; // country code ke saath, + ke bina
-const EMAIL = "info@risezonicacademy.com";
+const PHONE = siteConfig.contact.phone.replace(/[^0-9+]/g, "");
 
 // Hero kitna scroll hone tak "hero" maana jaye (0.6 = screen height ka 60%)
 const HERO_HEIGHT_RATIO = 0.6;
@@ -23,7 +21,7 @@ const ITEMS = [
   },
   {
     label: "WhatsApp",
-    href: `https://wa.me/${WHATSAPP}?text=Hi%2C%20I%20want%20to%20know%20about%20your%20courses`,
+    href: siteConfig.contact.whatsappLink,
     bg: "bg-green-500",
     external: true,
     icon: (
@@ -34,7 +32,7 @@ const ITEMS = [
   },
   {
     label: "Email us",
-    href: `mailto:${EMAIL}`,
+    href: `mailto:${siteConfig.contact.email}`,
     bg: "bg-orange-500",
     icon: (
       <svg

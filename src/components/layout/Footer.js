@@ -82,7 +82,7 @@ export function Footer() {
             <p style={{ color: "rgba(255,255,255,.72)" }} className="mt-3 max-w-sm text-base leading-7">
               Mentor-led digital marketing education built around real projects, practical skills and career support.
             </p>
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialLinkClass}>
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.78v8.37H6.46v-8.37M7.85 6.25a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24" />
@@ -98,6 +98,16 @@ export function Footer() {
               <a href={siteConfig.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={socialLinkClass}>
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                </svg>
+              </a>
+              <a href={siteConfig.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={socialLinkClass}>
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+                </svg>
+              </a>
+              <a href={siteConfig.socials.pinterest} target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className={socialLinkClass}>
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.64 19.31c-.02-.78 0-1.72.19-2.57l1.35-5.73s-.34-.67-.34-1.66c0-1.56.9-2.72 2.02-2.72.95 0 1.41.71 1.41 1.56 0 .95-.6 2.38-.91 3.7-.26 1.1.55 2 1.63 2 1.96 0 3.28-2.52 3.28-5.51 0-2.27-1.53-3.97-4.31-3.97-3.14 0-5.1 2.34-5.1 4.95 0 .9.27 1.53.7 2.02.2.23.23.32.16.58l-.22.9c-.07.28-.29.38-.53.27-1.49-.61-2.18-2.25-2.18-4.1 0-3.05 2.57-6.71 7.67-6.71 4.1 0 6.8 2.97 6.8 6.16 0 4.22-2.35 7.37-5.81 7.37-1.16 0-2.25-.63-2.62-1.34l-.76 3.03c-.23.88-.68 1.75-1.09 2.43A10 10 0 1 0 12 2Z" />
                 </svg>
               </a>
             </div>
