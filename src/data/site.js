@@ -11,7 +11,6 @@ export const siteConfig = {
     batchDate: "[date]",
   },
   offer: {
-    // Update this deadline and the advertised fee before publishing a new offer.
     endsAt: "2026-10-31T23:59:59+05:30",
   },
   contact: {
