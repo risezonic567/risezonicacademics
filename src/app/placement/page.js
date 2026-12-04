@@ -390,7 +390,7 @@ export default function PlacementPage() {
                   <p className="text-xs text-muted leading-relaxed">
                     {item.desc}
                   </p>
-                </Card>
+                </Card>     
               </StaggerItem>
             ))}
           </StaggerContainer>

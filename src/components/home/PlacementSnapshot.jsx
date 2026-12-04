@@ -1,18 +1,65 @@
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
-import { hiringPartners } from "@/data/partners";
-import { SiteImage } from "@/components/ui/SiteImage";
-import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
-import { ArrowRight, TrendingUp, DollarSign, Award, Building2, CheckCircle2, Sparkles } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
+import { ArrowRight, TrendingUp, DollarSign, Award, Building2, CheckCircle2 } from "lucide-react";
+
+const companies = [
+  { name: "IBM", logo: "/images/comimag/960px-IBM_Logo_1967-1972.svg.png" },
+  { name: "Cognizant", logo: "/images/comimag/960px-Cognizant_logo_2022.svg.png" },
+  { name: "HCL", logo: "/images/comimag/960px-HCLTech.svg.png" },
+  { name: "Accenture", logo: "/images/comimag/960px-Accenture_logo.svg.png" },
+  { name: "Capgemini", logo: "/images/comimag/960px-Capgemini_201x_logo.svg.png" },
+  { name: "Infosys", logo: "/images/comimag/960px-Infosys_Technologies_logo.svg.png" },
+  { name: "Wipro", logo: "/images/comimag/960px-Wipro_Primary_Logo_Color_RGB.svg.png" },
+  // { name: "Zomato", logo: "/images/comimag/960px-Zomato_Logo.png" },
+  { name: "Tech Mahindra", logo: "/images/comimag/960px-TM_Logo_Color_Pos_RGB.svg.png" },
+
+];
+
+function CompanyLogoCard({ company }) {
+  const [hasLogo, setHasLogo] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetch(company.logo, { method: "HEAD", cache: "no-store" })
+      .then((response) => {
+        if (isMounted) setHasLogo(response.ok);
+      })
+      .catch(() => {
+        if (isMounted) setHasLogo(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [company.logo]);
+
+  return (
+    <div className="group flex h-20 items-center justify-center rounded-xl border border-line/80 bg-white px-6 py-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md md:h-24 md:rounded-2xl">
+      {hasLogo ? (
+        <Image
+          src={company.logo}
+          alt={`${company.name} logo`}
+          width={220}
+          height={80}
+          sizes="(max-width: 767px) 40vw, 22vw"
+          unoptimized
+          onError={() => setHasLogo(false)}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <span className="font-heading text-lg font-bold text-text md:text-xl">{company.name}</span>
+      )}
+    </div>
+  );
+}
 
 export function PlacementSnapshot() {
-  const shouldReduceMotion = useReducedMotion();
-  const partnersList = [...hiringPartners, ...hiringPartners];
-
   const pillars = [
     {
       title: "1-on-1 Portfolio & Resume Audits",
@@ -107,56 +154,21 @@ export function PlacementSnapshot() {
           </div>
         </div>
 
-        {/* Hiring Partners Marquee Banner */}
-        <div className="rounded-3xl border border-line/80 bg-[#F8FAF9] p-8 sm:p-10 mb-14 shadow-xs">
-          <div className="text-center mb-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted">
-              Where Our Graduates Build Careers & Lead Growth
-            </span>
+        {/* Graduate company logos */}
+        <div className="mb-6 rounded-3xl border border-line bg-surface-2 p-5 shadow-sm md:p-6">
+          <div className="mb-5 flex items-center justify-center gap-4 text-center">
+            <span aria-hidden="true" className="hidden h-px flex-1 bg-primary md:block" />
+            <h3 className="font-heading text-base font-extrabold uppercase leading-tight tracking-wide text-text md:text-xl">
+              <span className="block md:inline">Where Our Graduates Build</span>
+              <span className="block text-primary md:mx-2 md:inline">Careers &amp; Lead Growth</span>
+            </h3>
+            <span aria-hidden="true" className="hidden h-px flex-1 bg-primary md:block" />
           </div>
 
-          <div className="relative w-full overflow-hidden">
-            {/* Gradient Fade Edges */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-[#F8FAF9] to-transparent z-10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-[#F8FAF9] to-transparent z-10"
-            />
-
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? {}
-                  : {
-                      x: ["0%", "-50%"],
-                    }
-              }
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 25,
-                  ease: "linear",
-                },
-              }}
-              className="flex items-center gap-6 sm:gap-8 w-max"
-            >
-              {partnersList.map((partner, index) => (
-                <div
-                  key={`${partner.id}-${index}`}
-                  className="flex items-center justify-center min-w-[150px] sm:min-w-[180px] h-[60px] sm:h-[68px] px-6 rounded-xl bg-white border border-line/80 hover:border-[#14B8A6]/50 transition-all select-none shadow-xs"
-                >
-                  <SiteImage
-                    image={partner.image}
-                    className="object-contain p-2 max-h-12"
-                    sizes="180px"
-                  />
-                </div>
-              ))}
-            </motion.div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {companies.map((company) => (
+              <CompanyLogoCard key={company.name} company={company} />
+            ))}
           </div>
         </div>
 

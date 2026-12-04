@@ -44,7 +44,7 @@ export const siteConfig = {
     placementRate: "94.2%",
     mentorsCount: "25+",
     rating: "4.9/5",
-    highestPackage: "14.5 LPA",
-    averagePackage: "6.8 LPA",
+    highestPackage: "8 LPA",
+    averagePackage: "5 LPA",
   },
 };
