@@ -68,7 +68,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-14">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pb-12">
           <div className="sm:col-span-2 lg:col-span-4">
-            <Link href="/" aria-label="Risezonic Academics home" className={`inline-flex ${focusRing}`}>
+            <Link href="/" aria-label="Risezonic Academy home" className={`inline-flex ${focusRing}`}>
               <span className="relative block h-14 w-[170px] overflow-hidden">
                 <Image
                   src="/images/logo/lojo%20risezonic%20academy.png"

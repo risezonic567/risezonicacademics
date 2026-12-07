@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowRight, TrendingUp, DollarSign, Award, Building2, CheckCircle2 } from "lucide-react";
+import { ArrowRight, TrendingUp, IndianRupee , Award, Building2, CheckCircle2 } from "lucide-react";
 
 const companies = [
   { name: "IBM", logo: "/images/comimag/960px-IBM_Logo_1967-1972.svg.png" },
@@ -121,7 +121,7 @@ export function PlacementSnapshot() {
           <div className="group relative rounded-2xl border-2 border-[#14B8A6] bg-[#F8FAF9] p-7 sm:p-8 shadow-[0_8px_30px_rgba(20,184,166,0.1)] transition-all duration-300 hover:-translate-y-1">
             <div className="flex items-center justify-between mb-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#14B8A6] text-white transition-transform group-hover:scale-105">
-                <DollarSign className="h-6 w-6" />
+                <IndianRupee  className="h-6 w-6" />
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#0F766E] px-2.5 py-1 rounded-md">
                 Cohort Median

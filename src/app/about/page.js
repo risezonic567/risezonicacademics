@@ -28,7 +28,7 @@ import {
 export const metadata = {
   title: "About",
   description:
-    "Learn about Risezonic Academics, our mission, active practitioner mentors, and practical campaign-first digital marketing training methodology.",
+    "Learn about Risezonic Academy, our mission, active practitioner mentors, and practical campaign-first digital marketing training methodology.",
 };
 
 export default function AboutPage() {
@@ -105,7 +105,7 @@ export default function AboutPage() {
 
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-heading text-text leading-[1.12] tracking-tight mb-5">
-              About <span className="text-text">Risezonic Academics</span>
+              About <span className="text-text">Risezonic Academy</span>
             </h1>
             <p className="text-base sm:text-lg text-muted leading-relaxed">
               Bridging the gap between theoretical marketing concepts and high-impact digital execution through mentor-led, project-driven training.
@@ -128,7 +128,7 @@ export default function AboutPage() {
 
               <Reveal delay={0.08}>
                 <p className="text-sm sm:text-base text-muted leading-relaxed">
-                  Founded in [founding year] by [founder name], Risezonic Academics was created to challenge traditional lecture-based marketing education. We observed that fresh graduates were studying outdated slide decks while digital advertising algorithms, conversion attribution, and search landscapes were evolving at breakneck speed.
+                  Founded in [founding year] by [founder name], Risezonic Academy was created to challenge traditional lecture-based marketing education. We observed that fresh graduates were studying outdated slide decks while digital advertising algorithms, conversion attribution, and search landscapes were evolving at breakneck speed.
                 </p>
               </Reveal>
 

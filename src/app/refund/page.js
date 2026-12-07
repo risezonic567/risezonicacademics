@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Refund Policy",
-  description: "Fee refund and cancellation policies for Risezonic Academics programs.",
+  description: "Fee refund and cancellation policies for Risezonic Academy programs.",
 };
 
 export default function RefundPage() {

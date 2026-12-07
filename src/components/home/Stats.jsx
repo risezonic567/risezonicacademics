@@ -121,7 +121,7 @@ function AnimatedInfoCard({ reduceMotion }) {
         className="relative z-10 mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.8rem]"
         style={{ color: "#FFFFFF" }}
       >
-        Risezonic Academics
+        Risezonic Academy
       </motion.h2>
 
       <motion.p

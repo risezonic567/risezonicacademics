@@ -25,6 +25,7 @@ import {
   DollarSign,
   GraduationCap,
   CirclePlay,
+  IndianRupee,
 } from "lucide-react";
 
 const GRID_COLUMNS = 3;
@@ -225,7 +226,7 @@ export default function PlacementPage() {
             {/* Stat 2 */}
             <div className="flex items-center gap-4 pt-4 lg:pt-0 lg:px-4">
               <div className="w-12 h-12 rounded-xl bg-surface-2 border border-line text-accent flex items-center justify-center shrink-0">
-                <DollarSign className="w-6 h-6" />
+                <IndianRupee className="w-6 h-6" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-heading font-extrabold text-text">

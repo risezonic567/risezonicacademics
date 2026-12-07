@@ -194,11 +194,10 @@ function TrackTab({ track, active, onSelect, divider = true }) {
       aria-label={track.tab}
       aria-pressed={active}
       onClick={onSelect}
-      className={`relative flex min-h-[46px] min-w-0 items-center justify-center gap-2 px-2 py-1.5 text-left text-xs font-semibold transition-colors duration-200 md:text-[13px] ${
-        active
-          ? "rounded-xl bg-primary text-white shadow-sm"
-          : "text-text hover:rounded-xl hover:bg-white/80"
-      } ${divider && !active ? "after:absolute after:bottom-2 after:right-0 after:top-2 after:w-px after:bg-line" : ""}`}
+      className={`relative flex min-h-[46px] min-w-0 items-center justify-center gap-2 px-2 py-1.5 text-left text-xs font-semibold transition-colors duration-200 md:text-[13px] ${active
+        ? "rounded-xl bg-primary text-white shadow-sm"
+        : "text-text hover:rounded-xl hover:bg-white/80"
+        } ${divider && !active ? "after:absolute after:bottom-2 after:right-0 after:top-2 after:w-px after:bg-line" : ""}`}
     >
       <Icon className={`h-5 w-5 shrink-0 ${active ? "text-white" : "text-primary"}`} aria-hidden="true" />
       <span className="min-w-0 leading-tight">

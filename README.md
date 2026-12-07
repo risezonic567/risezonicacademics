@@ -1,4 +1,4 @@
-# Risezonic Academics
+# Risezonic Academy
 
 Next.js site for [risezonicacademy.com](https://risezonicacademy.com).
 

@@ -1,7 +1,7 @@
 export const faqs = [
   {
     id: "who-can-join",
-    question: "Who can join the digital marketing courses at Risezonic Academics?",
+    question: "Who can join the digital marketing courses at Risezonic Academy?",
     answer:
       "Our programs are open to college students, fresh graduates, working professionals, and business owners looking to grow online. No prior marketing or programming background is necessary to get started.",
   },
@@ -27,7 +27,7 @@ export const faqs = [
     id: "certificate",
     question: "Will I receive industry-recognized certifications upon completion?",
     answer:
-      "Yes, upon completing course requirements and capstone projects, you earn the Risezonic Academics Certificate of Excellence. We also mentor you to clear official Google Ads, Meta Certified Digital Marketing Associate, and HubSpot certifications.",
+      "Yes, upon completing course requirements and capstone projects, you earn the Risezonic Academy Certificate of Excellence. We also mentor you to clear official Google Ads, Meta Certified Digital Marketing Associate, and HubSpot certifications.",
   },
   // {
   //   id: "emi-options",

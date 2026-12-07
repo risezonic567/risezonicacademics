@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${post.title} | Risezonic Academics`,
+    title: `${post.title} | Risezonic Academy`,
     description: post.excerpt,
   };
 }

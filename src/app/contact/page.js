@@ -23,7 +23,7 @@ import {
 export const metadata = {
   title: "Contact",
   description:
-    "Get in touch with Risezonic Academics admissions cell, schedule a campus visit, or request a free counselling callback.",
+    "Get in touch with Risezonic Academy admissions cell, schedule a campus visit, or request a free counselling callback.",
 };
 
 export default function ContactPage() {

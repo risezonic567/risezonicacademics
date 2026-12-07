@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Terms of Service",
-  description: "Terms and conditions of enrollment at Risezonic Academics.",
+  description: "Terms and conditions of enrollment at Risezonic Academy.",
 };
 
 export default function TermsPage() {
@@ -11,7 +11,7 @@ export default function TermsPage() {
       </div>
       <h1 className="text-3xl font-heading font-bold text-text mb-6">Terms of Service</h1>
       <p className="text-muted leading-relaxed">
-        By accessing this website or enrolling in any program offered by Risezonic Academics, you agree to these terms of service.
+        By accessing this website or enrolling in any program offered by Risezonic Academy, you agree to these terms of service.
       </p>
     </div>
   );

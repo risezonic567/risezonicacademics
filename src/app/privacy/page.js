@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy for Risezonic Academics students and applicants.",
+  description: "Privacy policy for Risezonic Academy students and applicants.",
 };
 
 export default function PrivacyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       </div>
       <h1 className="text-3xl font-heading font-bold text-text mb-6">Privacy Policy</h1>
       <p className="text-muted leading-relaxed">
-        Risezonic Academics respects your personal privacy. We collect minimal personal information solely to process your admission enquiries and deliver academic services.
+        Risezonic Academy respects your personal privacy. We collect minimal personal information solely to process your admission enquiries and deliver academic services.
       </p>
     </div>
   );
